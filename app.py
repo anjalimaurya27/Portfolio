@@ -258,7 +258,7 @@ header[data-testid="stHeader"] { background: transparent !important; }
 
 /* ============== PHOTO ============== */
 .photo, .photo-placeholder {
-  width: min(450px, 95%);
+  width: min(470px, 99%);
   aspect-ratio: 1;
   border-radius: 50%;
   margin: 25px auto;
