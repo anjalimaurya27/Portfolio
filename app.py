@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 
 SKILL_GROUPS = {
     "Programming Languages": [
-        "Python", "PHP", "JavaScript", "SQL", "Java"
+        "Python", "PHP", "JavaScript", "SQL"
     ],
 
     "Web Development": [
