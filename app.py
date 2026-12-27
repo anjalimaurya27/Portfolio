@@ -142,35 +142,6 @@ h1, h2, h3, h4, p, label {
     line-height: 1.15;
 }
 
-/* Navigation Buttons */
-div[data-testid="stPageLink"] {
-    position: relative;
-    width: 100%;
-}
-
-div[data-testid="stPageLink"] a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    width: 100%;
-    box-sizing: border-box;
-
-    background: #ffffff10;
-    border: 1px solid #ffffff30;
-    border-radius: 12px;
-    padding: 12px 15px;
-
-    color: #f3e9fa !important;
-    text-decoration: none !important;
-
-    transition: background 0.2s ease,
-                border-color 0.2s ease;
-
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
 /* Profile Photo */
 .photo {
     width: min(300px, 75vw);
@@ -713,36 +684,13 @@ PAGES = [
 
 current = st.navigation(
     PAGES,
-    position="hidden"
+    position="top"
 )
-
-
-# ================== MENU ==================
-
-def menu():
-
-    with st.container(
-        horizontal=True,
-        horizontal_alignment="center",
-        gap="medium"
-    ):
-
-        for page in PAGES:
-
-            st.page_link(
-                page,
-                label=page.title,
-                width="content"
-            )
 
 
 # ================== HEADER / MAIN ==================
 
 # No extra name or </> heading here.
-
-menu()
-
-st.divider()
 
 current.run()
 
