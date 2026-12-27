@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 
 SKILL_GROUPS = {
     "Programming Languages": [
-        "Python", "PHP", "JavaScript", "SQL"
+        "Python", "PHP", "JavaScript", "SQL", "Java"
     ],
 
     "Web Development": [
@@ -142,7 +142,20 @@ h1, h2, h3, h4, p, label {
     line-height: 1.15;
 }
 
-/* Custom Navigation Links */
+/* Responsive Navigation Grid: 6 columns on laptop */
+.st-key-nav_menu [data-testid="stVerticalBlock"] {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px !important;
+    align-items: stretch;
+}
+
+/* Each navigation item fills its grid cell */
+.st-key-nav_menu [data-testid="stElementContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
 div[data-testid="stPageLink"] {
     width: 100%;
     min-width: 0;
@@ -245,6 +258,12 @@ hr {
 
 /* Mobile Responsive */
 @media screen and (max-width: 768px) {
+
+    /* 2 navigation columns on phones and tablets */
+    .st-key-nav_menu [data-testid="stVerticalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
 
     .block-container {
         padding-left: 1rem;
@@ -727,26 +746,14 @@ current = st.navigation(
 # ================== HEADER / MAIN ==================
 
 def menu():
-    # Three large links per row on desktop; comfortable tap targets on phones.
-    first_row = st.columns(3, gap="small")
-    second_row = st.columns(3, gap="small")
-
-    for col, page in zip(first_row, PAGES[:3]):
-        with col:
+    # CSS Grid controls the layout: 6 columns on laptop, 2 on mobile.
+    with st.container(key="nav_menu"):
+        for page in PAGES:
             st.page_link(
                 page,
                 label=page.title,
                 width="stretch"
             )
-
-    for col, page in zip(second_row, PAGES[3:]):
-        with col:
-            st.page_link(
-                page,
-                label=page.title,
-                width="stretch"
-            )
-
 
 menu()
 st.write("")
