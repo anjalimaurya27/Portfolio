@@ -488,7 +488,7 @@ def about():
 def skill_pie(skills):
 
     fig, ax = plt.subplots(
-        figsize=(5, 5),
+        figsize=(9, 9),
         facecolor="#0e0216"
     )
 
@@ -505,7 +505,7 @@ def skill_pie(skills):
         },
 
         wedgeprops={
-            "width": 0.48,
+            "width": 0.58,
             "edgecolor": "#0e0216"
         }
     )
