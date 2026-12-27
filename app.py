@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 
 SKILL_GROUPS = {
     "Programming Languages": [
-        "Python", "PHP", "JavaScript", "SQL"
+        "Python", "PHP", "JavaScript", "SQL", "Java"
     ],
 
     "Web Development": [
@@ -101,29 +101,89 @@ st.set_page_config(
 st.html("""
 <style>
 
-/* ================== GLOBAL THEME ================== */
-.stApp {
-    background:
+/* ================== THEME COLORS ================== */
+/* Dark mode is the default. Light mode overrides these variables
+   when Streamlit's theme selector sets data-theme="light". */
+:root {
+    --app-bg:
         radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
         radial-gradient(ellipse at 75% 0%, #6d1d45, transparent 40%),
         #0e0216;
-    color: #f3e9fa;
-    overflow-x: hidden;
+    --text: #f3e9fa;
+    --muted: #d8c8e4;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.20);
+    --nav-bg: linear-gradient(135deg, rgba(255,255,255,.13), rgba(161,36,240,.13));
+    --nav-text: #ffffff;
+    --input-bg: rgba(255,255,255,.08);
+    --input-text: #ffffff;
+    --divider: rgba(255,255,255,.25);
+    --link: #e4b5ff;
+    --footer: #d8c8e4;
+    --button-bg: linear-gradient(135deg, #8d25c7, #d94d83);
+    --button-text: #ffffff;
+    --focus: #ff9bd4;
 }
 
-header[data-testid="stHeader"] { background: transparent; }
+/* Support Streamlit theme attribute whether it is attached to html,
+   body, the app root, or the app view container. */
+html[data-theme="light"],
+body[data-theme="light"],
+.stApp[data-theme="light"],
+[data-testid="stAppViewContainer"][data-theme="light"] {
+    --app-bg:
+        radial-gradient(ellipse at 20% 0%, rgba(191, 126, 255, .22), transparent 48%),
+        radial-gradient(ellipse at 85% 5%, rgba(255, 143, 177, .20), transparent 42%),
+        #f7f3fb;
+    --text: #241331;
+    --muted: #51445d;
+    --card-bg: rgba(255,255,255,.82);
+    --card-border: rgba(83, 45, 105, .20);
+    --nav-bg: linear-gradient(135deg, #ffffff, #f2e8fb);
+    --nav-text: #352044;
+    --input-bg: #ffffff;
+    --input-text: #241331;
+    --divider: rgba(65, 38, 82, .22);
+    --link: #7130a0;
+    --footer: #51445d;
+    --button-bg: linear-gradient(135deg, #7025a5, #c52e70);
+    --button-text: #ffffff;
+    --focus: #7d35aa;
+}
+
+/* Some Streamlit versions attach the theme attribute to a wrapper. */
+[data-theme="light"] {
+    color-scheme: light;
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* ================== APP BACKGROUND & TEXT ================== */
+.stApp {
+    background: var(--app-bg) !important;
+    color: var(--text) !important;
+    overflow-x: hidden;
+}
+header[data-testid="stHeader"] { background: transparent !important; }
 .block-container {
     max-width: 1100px;
     padding-top: 1.5rem;
     padding-bottom: 2rem;
 }
-
-h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4,
+.stApp p, .stApp label, .stApp li, .stApp [data-testid="stMarkdownContainer"] {
+    color: var(--text);
+}
+.stApp small, .stCaption, [data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
+}
 .grad {
-    background: linear-gradient(90deg, #b44cff, #ff718d);
+    background: linear-gradient(90deg, #8b32c4, #d93679);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
     font-weight: 800;
 }
 .big {
@@ -133,26 +193,13 @@ h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
     overflow-wrap: anywhere;
 }
 
-/* ================== PREMIUM RESPONSIVE NAVIGATION ================== */
+/* ================== NAVIGATION ================== */
 .st-key-nav_menu {
     display: grid !important;
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    gap: 12px !important;
     align-items: stretch !important;
     width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 13px !important;
-    margin: 0 0 18px 0 !important;
-    border: 1px solid #c77dff55 !important;
-    border-radius: 22px !important;
-    background:
-        linear-gradient(135deg, #ffffff13, #8d25c722 52%, #d94d8318),
-        rgba(23, 7, 35, .82) !important;
-    box-shadow: 0 12px 34px #00000038,
-                inset 0 1px 0 #ffffff20,
-                0 0 22px #a124f018 !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
 }
 .st-key-nav_menu > [data-testid="stElementContainer"],
 .st-key-nav_menu [data-testid="stElementContainer"] {
@@ -165,53 +212,32 @@ h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
     min-width: 0 !important;
 }
 .st-key-nav_menu div[data-testid="stPageLink"] a {
-    position: relative !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
-    min-width: 0 !important;
-    min-height: 54px !important;
+    min-height: 56px !important;
     box-sizing: border-box !important;
-    padding: 12px 8px !important;
-    border: 1px solid #d8b5f044 !important;
+    padding: 12px 9px !important;
+    border: 1px solid var(--card-border) !important;
     border-radius: 14px !important;
-    background: linear-gradient(145deg, #ffffff17, #a124f022) !important;
-    color: #f8edff !important;
+    background: var(--nav-bg) !important;
+    color: var(--nav-text) !important;
     font-size: 15px !important;
     font-weight: 700 !important;
-    letter-spacing: .2px !important;
     text-align: center !important;
     text-decoration: none !important;
-    overflow-wrap: anywhere !important;
     cursor: pointer !important;
     pointer-events: auto !important;
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
-    transition: transform .22s ease, box-shadow .22s ease,
-                background .22s ease, border-color .22s ease !important;
+    transition: transform .25s ease, box-shadow .25s ease,
+                background .25s ease, border-color .25s ease !important;
 }
 .st-key-nav_menu div[data-testid="stPageLink"] a[aria-current="page"] {
-    background: linear-gradient(120deg, #8d25c7, #bd3da6 55%, #e65d89) !important;
-    border-color: #ffc0e5 !important;
+    background: var(--button-bg) !important;
+    border-color: #d879e8 !important;
     color: #ffffff !important;
-    box-shadow: 0 6px 18px #b13bd755,
-                inset 0 1px 0 #ffffff40 !important;
-}
-.st-key-nav_menu div[data-testid="stPageLink"] a:focus-visible {
-    outline: 2px solid #ffb4e2 !important;
-    outline-offset: 3px !important;
-}
-
-
-@media (hover: none), (pointer: coarse) {
-    .st-key-nav_menu div[data-testid="stPageLink"] a:hover {
-        transform: none !important;
-    }
-    .st-key-nav_menu div[data-testid="stPageLink"] a:active {
-        transform: scale(.97) !important;
-        background: linear-gradient(120deg, #8d25c7, #d94d83) !important;
-    }
 }
 
 /* ================== PHOTO ================== */
@@ -234,37 +260,73 @@ h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e9b5ff;
+    color: #e9b5ff !important;
     font-size: 18px;
 }
 
-/* ================== HOVER / TRANSLATE CARDS ================== */
+/* ================== CARDS ================== */
 .card {
-    background: #ffffff12;
-    border: 1px solid #ffffff25;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 18px;
     padding: 22px;
     text-align: center;
     margin-bottom: 15px;
     min-height: 130px;
     overflow-wrap: anywhere;
+    box-shadow: 0 8px 24px rgba(30, 10, 45, .08);
     transition: transform .28s ease, box-shadow .28s ease,
                 border-color .28s ease, background .28s ease;
 }
+.card h3 { color: var(--text) !important; }
+.card p { color: var(--muted) !important; }
 
-/* Hover effects only on devices that genuinely support hover (laptops/desktops). */
+/* ================== BUTTONS ================== */
+.stButton button,
+.stDownloadButton button,
+.stLinkButton a {
+    background: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+    font-weight: 650 !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: transform .18s ease, box-shadow .18s ease,
+                border-color .18s ease !important;
+}
+.stButton button *,
+.stDownloadButton button *,
+.stLinkButton a * {
+    color: var(--button-text) !important;
+}
+.stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] {
+    background: var(--input-bg) !important;
+    color: var(--input-text) !important;
+}
+.stTextInput input::placeholder, .stTextArea textarea::placeholder {
+    color: var(--muted) !important;
+}
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #a124f0, #f06a70);
+}
+.stApp a { color: var(--link); -webkit-tap-highlight-color: transparent; }
+hr { border-color: var(--divider) !important; }
+
+/* ================== HOVER / TRANSLATE ================== */
 @media (hover: hover) and (pointer: fine) {
     .st-key-nav_menu div[data-testid="stPageLink"] a:hover {
         transform: translateY(-5px);
-        background: linear-gradient(135deg, #8d25c7, #d94d83) !important;
-        border-color: #ff9bd4 !important;
-        box-shadow: 0 9px 22px #a124f055;
+        background: var(--button-bg) !important;
+        border-color: #d879e8 !important;
+        color: #ffffff !important;
+        box-shadow: 0 9px 22px rgba(161, 36, 240, .28);
     }
     .card:hover {
         transform: translateY(-7px);
-        border-color: #c76bff;
-        background: #ffffff1c;
-        box-shadow: 0 12px 28px #a124f044;
+        border-color: #b85bd8;
+        box-shadow: 0 12px 28px rgba(110, 40, 145, .18);
     }
     .photo:hover, .photo-placeholder:hover {
         transform: translateY(-7px) scale(1.045) rotate(1deg);
@@ -277,20 +339,8 @@ h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
     .stLinkButton a:hover {
         transform: translateY(-3px);
         border-color: #ff9bd4 !important;
-        box-shadow: 0 8px 18px #a124f044;
+        box-shadow: 0 8px 18px rgba(161, 36, 240, .24);
     }
-}
-
-/* Buttons remain easy to tap; no hover dependency on touch screens. */
-.stButton button,
-.stDownloadButton button,
-.stLinkButton a {
-    border-radius: 12px !important;
-    min-height: 48px !important;
-    touch-action: manipulation !important;
-    -webkit-tap-highlight-color: transparent !important;
-    transition: transform .18s ease, box-shadow .18s ease,
-                border-color .18s ease !important;
 }
 .stButton button:active,
 .stDownloadButton button:active,
@@ -302,25 +352,15 @@ h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
 .stDownloadButton button:focus-visible,
 .stLinkButton a:focus-visible,
 .st-key-nav_menu div[data-testid="stPageLink"] a:focus-visible {
-    outline: 2px solid #ff9bd4 !important;
+    outline: 2px solid var(--focus) !important;
     outline-offset: 3px !important;
 }
 
-/* Progress bars, links and separators */
-.stProgress > div > div > div {
-    background: linear-gradient(90deg, #a124f0, #f06a70);
-}
-a { -webkit-tap-highlight-color: transparent; }
-hr { border-color: #ffffff30; }
-
-/* ================== TABLET / MOBILE ================== */
+/* ================== MOBILE RESPONSIVENESS ================== */
 @media screen and (max-width: 768px) {
     .st-key-nav_menu {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 9px !important;
-        padding: 10px !important;
-        border-radius: 18px !important;
-        margin-bottom: 14px !important;
+        gap: 10px !important;
     }
     .block-container {
         padding-left: 1rem !important;
@@ -329,17 +369,13 @@ hr { border-color: #ffffff30; }
     }
     .big { font-size: clamp(2rem, 8vw, 2.6rem); }
     .st-key-nav_menu div[data-testid="stPageLink"] a {
-        min-height: 52px !important;
-        padding: 10px 5px !important;
+        min-height: 54px !important;
+        padding: 11px 6px !important;
         font-size: 14px !important;
-        border-radius: 12px !important;
-        transform: none !important;
     }
     .card { padding: 16px; min-height: auto; }
     .photo, .photo-placeholder { width: min(250px, 75vw); }
 }
-
-/* Stack content columns on narrow phones to prevent squeezed layouts/overflow. */
 @media screen and (max-width: 640px) {
     .stHorizontalBlock {
         flex-wrap: wrap !important;
@@ -353,29 +389,19 @@ hr { border-color: #ffffff30; }
     .st-key-nav_menu {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
-    .st-key-nav_menu > [data-testid="stElementContainer"],
-    .st-key-nav_menu [data-testid="stElementContainer"] {
-        min-width: 0 !important;
-    }
     .photo, .photo-placeholder { margin: 16px auto; }
 }
-
 @media screen and (max-width: 380px) {
-    .st-key-nav_menu {
-        gap: 7px !important;
-        padding: 8px !important;
-    }
     .st-key-nav_menu div[data-testid="stPageLink"] a {
         font-size: 13px !important;
-        padding: 9px 3px !important;
-        min-height: 50px !important;
+        padding: 10px 4px !important;
+        min-height: 52px !important;
     }
     .block-container {
         padding-left: .75rem !important;
         padding-right: .75rem !important;
     }
 }
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition-duration: .01ms !important;
@@ -560,7 +586,7 @@ def skill_pie(skills):
 
     fig, ax = plt.subplots(
         figsize=(10, 10),
-        facecolor="#0e0216",
+        facecolor="#21102e",
         dpi=120
     )
 
@@ -578,7 +604,7 @@ def skill_pie(skills):
 
         wedgeprops={
             "width": 0.38,
-            "edgecolor": "#0e0216"
+            "edgecolor": "#21102e"
         }
     )
 
