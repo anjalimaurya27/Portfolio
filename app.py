@@ -101,49 +101,39 @@ st.set_page_config(
 st.html("""
 <style>
 
-/* Main Background */
+/* ================== GLOBAL THEME ================== */
 .stApp {
     background:
         radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
         radial-gradient(ellipse at 75% 0%, #6d1d45, transparent 40%),
         #0e0216;
     color: #f3e9fa;
+    overflow-x: hidden;
 }
 
-/* Header */
-header[data-testid="stHeader"] {
-    background: transparent;
-}
-
-/* Main Container */
+header[data-testid="stHeader"] { background: transparent; }
 .block-container {
     max-width: 1100px;
     padding-top: 1.5rem;
     padding-bottom: 2rem;
 }
 
-/* Text Colors */
-h1, h2, h3, h4, p, label {
-    color: #f3e9fa !important;
-}
-
-/* Gradient Text */
+h1, h2, h3, h4, p, label { color: #f3e9fa !important; }
 .grad {
     background: linear-gradient(90deg, #b44cff, #ff718d);
     -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
     font-weight: 800;
 }
-
-/* Main Heading */
 .big {
     font-size: clamp(2.2rem, 6vw, 4.2rem);
     font-weight: 800;
     line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
-/* Responsive Navigation Grid: 6 columns on laptop */
-/* The key is attached to the container itself, so apply grid here. */
+/* ================== RESPONSIVE NAVIGATION ================== */
 .st-key-nav_menu {
     display: grid !important;
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -151,33 +141,29 @@ h1, h2, h3, h4, p, label {
     align-items: stretch !important;
     width: 100% !important;
 }
-
-/* Keep every page link inside its own grid cell */
 .st-key-nav_menu > [data-testid="stElementContainer"],
 .st-key-nav_menu [data-testid="stElementContainer"] {
     width: 100% !important;
     min-width: 0 !important;
     margin: 0 !important;
 }
-
-div[data-testid="stPageLink"] {
-    width: 100%;
-    min-width: 0;
+.st-key-nav_menu div[data-testid="stPageLink"] {
+    width: 100% !important;
+    min-width: 0 !important;
 }
-
-div[data-testid="stPageLink"] a {
+.st-key-nav_menu div[data-testid="stPageLink"] a {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
-    min-height: 58px !important;
+    min-height: 56px !important;
     box-sizing: border-box !important;
-    padding: 14px 10px !important;
-    border: 1px solid #ffffff35 !important;
+    padding: 12px 9px !important;
+    border: 1px solid #ffffff40 !important;
     border-radius: 14px !important;
     background: linear-gradient(135deg, #ffffff16, #a124f022) !important;
     color: #f3e9fa !important;
-    font-size: 16px !important;
+    font-size: 15px !important;
     font-weight: 650 !important;
     text-align: center !important;
     text-decoration: none !important;
@@ -185,44 +171,36 @@ div[data-testid="stPageLink"] a {
     pointer-events: auto !important;
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
-    transition: background-color 0.18s ease, border-color 0.18s ease !important;
+    transition: transform .25s ease, box-shadow .25s ease,
+                background .25s ease, border-color .25s ease !important;
 }
-
-div[data-testid="stPageLink"] a[aria-current="page"] {
+.st-key-nav_menu div[data-testid="stPageLink"] a[aria-current="page"] {
     background: linear-gradient(135deg, #8d25c7, #d94d83) !important;
     border-color: #ff9bd4 !important;
     color: #ffffff !important;
 }
 
-/* Profile Photo */
-.photo {
+/* ================== PHOTO ================== */
+.photo, .photo-placeholder {
     width: min(300px, 75vw);
     aspect-ratio: 1;
     border-radius: 50%;
     margin: 25px auto;
-    object-fit: cover;
     display: block;
+    object-fit: cover;
     background: #2a1240;
     border: 3px solid #a124f0;
     box-shadow: 0 0 25px #a124f088;
 }
-
-/* Photo Placeholder */
 .photo-placeholder {
-    width: min(300px, 75vw);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    margin: 25px auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #2a1240;
-    border: 3px solid #a124f0;
     color: #e9b5ff;
     font-size: 18px;
 }
 
-/* Cards */
+/* ================== HOVER / TRANSLATE CARDS ================== */
 .card {
     background: #ffffff12;
     border: 1px solid #ffffff25;
@@ -231,85 +209,125 @@ div[data-testid="stPageLink"] a[aria-current="page"] {
     text-align: center;
     margin-bottom: 15px;
     min-height: 130px;
+    overflow-wrap: anywhere;
+    transition: transform .28s ease, box-shadow .28s ease,
+                border-color .28s ease, background .28s ease;
 }
 
-/* Normal Buttons */
+/* Hover effects only on devices that genuinely support hover (laptops/desktops). */
+@media (hover: hover) and (pointer: fine) {
+    .st-key-nav_menu div[data-testid="stPageLink"] a:hover {
+        transform: translateY(-5px);
+        background: linear-gradient(135deg, #8d25c7, #d94d83) !important;
+        border-color: #ff9bd4 !important;
+        box-shadow: 0 9px 22px #a124f055;
+    }
+    .card:hover {
+        transform: translateY(-7px);
+        border-color: #c76bff;
+        background: #ffffff1c;
+        box-shadow: 0 12px 28px #a124f044;
+    }
+    .stButton button:hover,
+    .stDownloadButton button:hover,
+    .stLinkButton a:hover {
+        transform: translateY(-3px);
+        border-color: #ff9bd4 !important;
+        box-shadow: 0 8px 18px #a124f044;
+    }
+}
+
+/* Buttons remain easy to tap; no hover dependency on touch screens. */
 .stButton button,
 .stDownloadButton button,
 .stLinkButton a {
     border-radius: 12px !important;
-    min-height: 44px;
-    transition: background 0.2s ease,
-                border-color 0.2s ease !important;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
+    min-height: 48px !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: transform .18s ease, box-shadow .18s ease,
+                border-color .18s ease !important;
+}
+.stButton button:active,
+.stDownloadButton button:active,
+.stLinkButton a:active,
+.st-key-nav_menu div[data-testid="stPageLink"] a:active {
+    transform: scale(.98);
+}
+.stButton button:focus-visible,
+.stDownloadButton button:focus-visible,
+.stLinkButton a:focus-visible,
+.st-key-nav_menu div[data-testid="stPageLink"] a:focus-visible {
+    outline: 2px solid #ff9bd4 !important;
+    outline-offset: 3px !important;
 }
 
-/* Progress Bars */
+/* Progress bars, links and separators */
 .stProgress > div > div > div {
     background: linear-gradient(90deg, #a124f0, #f06a70);
 }
+a { -webkit-tap-highlight-color: transparent; }
+hr { border-color: #ffffff30; }
 
-/* Links */
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Divider */
-hr {
-    border-color: #ffffff30;
-}
-
-/* Mobile Responsive */
+/* ================== TABLET / MOBILE ================== */
 @media screen and (max-width: 768px) {
-
-    /* 2 navigation columns on phones and tablets */
     .st-key-nav_menu {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
     }
-
     .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-top: 1rem;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 1rem !important;
     }
-
-    .big {
-        font-size: 2.3rem;
-    }
-
-    div[data-testid="stPageLink"] a {
-        min-height: 56px !important;
-        padding: 12px 6px !important;
+    .big { font-size: clamp(2rem, 8vw, 2.6rem); }
+    .st-key-nav_menu div[data-testid="stPageLink"] a {
+        min-height: 54px !important;
+        padding: 11px 6px !important;
         font-size: 14px !important;
     }
-
-    .card {
-        padding: 16px;
-        min-height: auto;
-    }
-
-    .photo,
-    .photo-placeholder {
-        width: min(250px, 75vw);
-    }
+    .card { padding: 16px; min-height: auto; }
+    .photo, .photo-placeholder { width: min(250px, 75vw); }
 }
 
-/* Small Phones */
+/* Stack content columns on narrow phones to prevent squeezed layouts/overflow. */
+@media screen and (max-width: 640px) {
+    .stHorizontalBlock {
+        flex-wrap: wrap !important;
+        gap: 1rem !important;
+    }
+    .stHorizontalBlock > [data-testid="column"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+    .st-key-nav_menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .st-key-nav_menu > [data-testid="stElementContainer"],
+    .st-key-nav_menu [data-testid="stElementContainer"] {
+        min-width: 0 !important;
+    }
+    .photo, .photo-placeholder { margin: 16px auto; }
+}
+
 @media screen and (max-width: 380px) {
-    div[data-testid="stPageLink"] a {
+    .st-key-nav_menu div[data-testid="stPageLink"] a {
         font-size: 13px !important;
         padding: 10px 4px !important;
-        min-height: 54px !important;
+        min-height: 52px !important;
+    }
+    .block-container {
+        padding-left: .75rem !important;
+        padding-right: .75rem !important;
     }
 }
 
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-        animation: none !important;
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 
@@ -488,9 +506,9 @@ def about():
 def skill_pie(skills):
 
     fig, ax = plt.subplots(
-        figsize=(14, 14),
+        figsize=(10, 10),
         facecolor="#0e0216",
-        dpi=150
+        dpi=120
     )
 
     values = [1] * len(skills)
@@ -502,7 +520,7 @@ def skill_pie(skills):
 
         textprops={
             "color": "white",
-            "fontsize": 10
+            "fontsize": 9
         },
 
         wedgeprops={
@@ -512,9 +530,11 @@ def skill_pie(skills):
     )
 
     ax.set_aspect("equal")
-    fig.tight_layout(pad=3)
+
+    fig.tight_layout()
 
     return fig
+
 
 # ================== SKILLS PAGE ==================
 
@@ -557,7 +577,7 @@ def skills():
 
         st.pyplot(
             fig,
-            use_container_width=False
+            use_container_width=True
         )
 
         plt.close(fig)
