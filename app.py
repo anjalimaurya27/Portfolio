@@ -143,17 +143,21 @@ h1, h2, h3, h4, p, label {
 }
 
 /* Responsive Navigation Grid: 6 columns on laptop */
-.st-key-nav_menu [data-testid="stVerticalBlock"] {
+/* The key is attached to the container itself, so apply grid here. */
+.st-key-nav_menu {
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     gap: 12px !important;
-    align-items: stretch;
+    align-items: stretch !important;
+    width: 100% !important;
 }
 
-/* Each navigation item fills its grid cell */
+/* Keep every page link inside its own grid cell */
+.st-key-nav_menu > [data-testid="stElementContainer"],
 .st-key-nav_menu [data-testid="stElementContainer"] {
     width: 100% !important;
     min-width: 0 !important;
+    margin: 0 !important;
 }
 
 div[data-testid="stPageLink"] {
@@ -260,7 +264,7 @@ hr {
 @media screen and (max-width: 768px) {
 
     /* 2 navigation columns on phones and tablets */
-    .st-key-nav_menu [data-testid="stVerticalBlock"] {
+    .st-key-nav_menu {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
     }
