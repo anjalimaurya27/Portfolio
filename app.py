@@ -97,13 +97,11 @@ st.set_page_config(
 
 
 
+
 st.html("""
 <style>
 
-/* ==============================
-   MAIN BACKGROUND
-============================== */
-
+/* Main Background */
 .stApp {
     background:
         radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
@@ -112,23 +110,24 @@ st.html("""
     color: #f3e9fa;
 }
 
-/* STREAMLIT HEADER */
+/* Header */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* MAIN CONTAINER */
+/* Main Container */
 .block-container {
     max-width: 1100px;
-    padding: 1.5rem 2rem 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
 
-/* TEXT COLORS */
+/* Text Colors */
 h1, h2, h3, h4, p, label {
     color: #f3e9fa !important;
 }
 
-/* GRADIENT TEXT */
+/* Gradient Text */
 .grad {
     background: linear-gradient(90deg, #b44cff, #ff718d);
     -webkit-background-clip: text;
@@ -136,289 +135,157 @@ h1, h2, h3, h4, p, label {
     font-weight: 800;
 }
 
-/* MAIN HEADING */
+/* Main Heading */
 .big {
-    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
     font-weight: 800;
     line-height: 1.15;
 }
 
-/* ==============================
-   NAVIGATION BUTTONS
-============================== */
-
+/* Navigation Buttons */
 div[data-testid="stPageLink"] {
-    position: relative !important;
-    z-index: 5 !important;
-    pointer-events: auto !important;
-    overflow: visible !important;
-    margin: 5px 0;
+    position: relative;
+    width: 100%;
 }
 
 div[data-testid="stPageLink"] a {
-    position: relative !important;
-    z-index: 6 !important;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    min-height: 48px;
     width: 100%;
-    min-height: 46px;
+    box-sizing: border-box;
 
     background: #ffffff10;
     border: 1px solid #ffffff30;
     border-radius: 12px;
+    padding: 12px 15px;
 
-    padding: 12px 18px;
+    color: #f3e9fa !important;
+    text-decoration: none !important;
 
-    cursor: pointer !important;
-    pointer-events: auto !important;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-
-    transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
 }
 
-/* NAVIGATION HOVER */
-div[data-testid="stPageLink"] a:hover {
-    background: linear-gradient(135deg, #a124f0, #f06a70) !important;
-    border-color: #ff8bd1 !important;
-    color: white !important;
-
-    box-shadow:
-        0 8px 25px #a124f099,
-        0 0 18px #f06a7066;
-}
-
-/* DESKTOP ANIMATIONS */
-@media (hover: hover) and (pointer: fine) {
-    div[data-testid="stPageLink"] a:hover {
-        transform: translateY(-5px) scale(1.04);
-    }
-}
-
-/* MOBILE TOUCH EFFECT */
-@media (hover: none) and (pointer: coarse) {
-    div[data-testid="stPageLink"] a:active {
-        background: linear-gradient(135deg, #a124f0, #f06a70) !important;
-        transform: scale(0.97);
-        border-color: #ff8bd1;
-    }
-}
-
-/* ==============================
-   PROFILE PHOTO
-============================== */
-
+/* Profile Photo */
 .photo {
     width: min(300px, 75vw);
     aspect-ratio: 1;
     border-radius: 50%;
     margin: 25px auto;
-
     object-fit: cover;
     display: block;
-
     background: #2a1240;
     border: 3px solid #a124f0;
-
-    box-shadow: 0 0 35px #a124f088;
-
-    transition: all 0.4s ease;
-    cursor: pointer;
+    box-shadow: 0 0 25px #a124f088;
 }
 
-/* PHOTO HOVER */
-@media (hover: hover) and (pointer: fine) {
-    .photo:hover {
-        transform: translateY(-10px) scale(1.05) rotate(2deg);
-        border-color: #ff78c8;
-
-        box-shadow:
-            0 0 25px #f06a70,
-            0 0 55px #a124f0,
-            0 0 85px #a124f066;
-    }
-}
-
-/* PHOTO PLACEHOLDER */
+/* Photo Placeholder */
 .photo-placeholder {
     width: min(300px, 75vw);
     aspect-ratio: 1;
     border-radius: 50%;
     margin: 25px auto;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #2a1240;
     border: 3px solid #a124f0;
-
     color: #e9b5ff;
     font-size: 18px;
-
-    transition: all 0.4s ease;
 }
 
-/* ==============================
-   CARDS
-============================== */
-
+/* Cards */
 .card {
     background: #ffffff12;
     border: 1px solid #ffffff25;
     border-radius: 18px;
-
     padding: 22px;
     text-align: center;
-
     margin-bottom: 15px;
     min-height: 130px;
-
-    transition: all 0.35s ease;
 }
 
-/* CARD HOVER */
-@media (hover: hover) and (pointer: fine) {
-    .card:hover {
-        transform: translateY(-7px) scale(1.03);
-        background: #a124f044;
-        border-color: #e879ff;
-
-        box-shadow:
-            0 10px 28px #a124f088,
-            0 0 15px #f06a7055;
-    }
-}
-
-/* ==============================
-   NORMAL BUTTONS
-============================== */
-
+/* Normal Buttons */
 .stButton button,
 .stDownloadButton button,
 .stLinkButton a {
-    min-height: 44px;
     border-radius: 12px !important;
-
+    min-height: 44px;
+    transition: background 0.2s ease,
+                border-color 0.2s ease !important;
     touch-action: manipulation;
-    transition: all 0.3s ease !important;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* BUTTON HOVER */
-@media (hover: hover) and (pointer: fine) {
-    .stButton button:hover,
-    .stDownloadButton button:hover,
-    .stLinkButton a:hover {
-        transform: translateY(-4px) scale(1.03);
-
-        background: linear-gradient(135deg, #a124f0, #f06a70) !important;
-        border-color: #ff8bd1 !important;
-
-        box-shadow: 0 7px 22px #a124f099;
-    }
-}
-
-/* MOBILE BUTTON PRESS */
-@media (hover: none) and (pointer: coarse) {
-    .stButton button:active,
-    .stDownloadButton button:active,
-    .stLinkButton a:active {
-        transform: scale(0.97);
-        background: #a124f0 !important;
-    }
-}
-
-/* ==============================
-   PROGRESS BARS
-============================== */
-
+/* Progress Bars */
 .stProgress > div > div > div {
     background: linear-gradient(90deg, #a124f0, #f06a70);
 }
 
-/* ==============================
-   LINKS
-============================== */
-
+/* Links */
 a {
-    transition: color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-a:hover {
-    color: #ff85ce !important;
-}
-
-/* ==============================
-   DIVIDER
-============================== */
-
+/* Divider */
 hr {
     border-color: #ffffff30;
 }
 
-/* ==============================
-   TABLET RESPONSIVE
-============================== */
-
-@media (max-width: 900px) {
-    .block-container {
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
-}
-
-/* ==============================
-   MOBILE RESPONSIVE
-============================== */
-
-@media (max-width: 600px) {
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
 
     .block-container {
-        padding: 1rem 0.8rem 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
     }
 
     .big {
-        font-size: clamp(2rem, 9vw, 3rem);
+        font-size: 2.3rem;
     }
 
     div[data-testid="stPageLink"] a {
-        padding: 11px 10px;
+        min-height: 48px;
+        padding: 12px 8px;
         font-size: 14px;
-        min-height: 46px;
+    }
+
+    .card {
+        padding: 16px;
+        min-height: auto;
     }
 
     .photo,
     .photo-placeholder {
-        width: min(250px, 70vw);
-    }
-
-    .card {
-        padding: 17px;
-        min-height: auto;
+        width: min(250px, 75vw);
     }
 }
 
-/* ==============================
-   REDUCED MOTION ACCESSIBILITY
-============================== */
+/* Small Phones */
+@media screen and (max-width: 380px) {
+    div[data-testid="stPageLink"] a {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+}
 
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+    * {
+        transition: none !important;
+        animation: none !important;
     }
 }
 
 </style>
 """)
+
 
 
 
