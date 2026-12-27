@@ -95,42 +95,40 @@ st.set_page_config(
 
 # ================== CUSTOM CSS ==================
 
+
+
 st.html("""
 <style>
 
-/* Main Background */
+/* ==============================
+   MAIN BACKGROUND
+============================== */
 
 .stApp {
     background:
         radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
         radial-gradient(ellipse at 75% 0%, #6d1d45, transparent 40%),
         #0e0216;
-
     color: #f3e9fa;
 }
 
-/* Hide Streamlit Header */
-
+/* STREAMLIT HEADER */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* Main Container */
-
+/* MAIN CONTAINER */
 .block-container {
     max-width: 1100px;
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
+    padding: 1.5rem 2rem 2rem;
 }
 
-/* Text Colors */
-
+/* TEXT COLORS */
 h1, h2, h3, h4, p, label {
     color: #f3e9fa !important;
 }
 
-/* Gradient Text */
-
+/* GRADIENT TEXT */
 .grad {
     background: linear-gradient(90deg, #b44cff, #ff718d);
     -webkit-background-clip: text;
@@ -138,47 +136,87 @@ h1, h2, h3, h4, p, label {
     font-weight: 800;
 }
 
-/* Main Heading */
-
+/* MAIN HEADING */
 .big {
     font-size: clamp(2.5rem, 6vw, 4.2rem);
     font-weight: 800;
     line-height: 1.15;
 }
 
-/* Navigation Buttons */
+/* ==============================
+   NAVIGATION BUTTONS
+============================== */
 
-div[data-testid="stPageLink"] a {
-    background: #ffffff10;
-    border: 1px solid #ffffff20;
-    border-radius: 12px;
-    padding: 12px 18px;
-
-    transition: all 0.3s ease-in-out;
+div[data-testid="stPageLink"] {
+    position: relative !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    margin: 5px 0;
 }
 
-/* Navigation Hover */
+div[data-testid="stPageLink"] a {
+    position: relative !important;
+    z-index: 6 !important;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 46px;
+
+    background: #ffffff10;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+
+    padding: 12px 18px;
+
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* NAVIGATION HOVER */
 div[data-testid="stPageLink"] a:hover {
     background: linear-gradient(135deg, #a124f0, #f06a70) !important;
-
-    border-color: #ff8bd1;
-
+    border-color: #ff8bd1 !important;
     color: white !important;
-
-    transform: translateY(-7px) scale(1.07);
 
     box-shadow:
         0 8px 25px #a124f099,
         0 0 18px #f06a7066;
 }
 
-/* Profile Photo */
+/* DESKTOP ANIMATIONS */
+@media (hover: hover) and (pointer: fine) {
+    div[data-testid="stPageLink"] a:hover {
+        transform: translateY(-5px) scale(1.04);
+    }
+}
+
+/* MOBILE TOUCH EFFECT */
+@media (hover: none) and (pointer: coarse) {
+    div[data-testid="stPageLink"] a:active {
+        background: linear-gradient(135deg, #a124f0, #f06a70) !important;
+        transform: scale(0.97);
+        border-color: #ff8bd1;
+    }
+}
+
+/* ==============================
+   PROFILE PHOTO
+============================== */
 
 .photo {
     width: min(300px, 75vw);
     aspect-ratio: 1;
-
     border-radius: 50%;
     margin: 25px auto;
 
@@ -186,35 +224,31 @@ div[data-testid="stPageLink"] a:hover {
     display: block;
 
     background: #2a1240;
-
     border: 3px solid #a124f0;
 
     box-shadow: 0 0 35px #a124f088;
 
-    transition: all 0.4s ease-in-out;
-
+    transition: all 0.4s ease;
     cursor: pointer;
 }
 
-/* Photo Hover */
+/* PHOTO HOVER */
+@media (hover: hover) and (pointer: fine) {
+    .photo:hover {
+        transform: translateY(-10px) scale(1.05) rotate(2deg);
+        border-color: #ff78c8;
 
-.photo:hover {
-    transform: translateY(-12px) scale(1.07) rotate(2deg);
-
-    border-color: #ff78c8;
-
-    box-shadow:
-        0 0 25px #f06a70,
-        0 0 55px #a124f0,
-        0 0 85px #a124f066;
+        box-shadow:
+            0 0 25px #f06a70,
+            0 0 55px #a124f0,
+            0 0 85px #a124f066;
+    }
 }
 
-/* Photo Placeholder */
-
+/* PHOTO PLACEHOLDER */
 .photo-placeholder {
     width: min(300px, 75vw);
     aspect-ratio: 1;
-
     border-radius: 50%;
     margin: 25px auto;
 
@@ -228,20 +262,15 @@ div[data-testid="stPageLink"] a:hover {
     color: #e9b5ff;
     font-size: 18px;
 
-    transition: all 0.4s ease-in-out;
+    transition: all 0.4s ease;
 }
 
-.photo-placeholder:hover {
-    transform: translateY(-10px) scale(1.06);
-
-    box-shadow: 0 0 45px #a124f0;
-}
-
-/* Cards */
+/* ==============================
+   CARDS
+============================== */
 
 .card {
     background: #ffffff12;
-
     border: 1px solid #ffffff25;
     border-radius: 18px;
 
@@ -249,74 +278,149 @@ div[data-testid="stPageLink"] a:hover {
     text-align: center;
 
     margin-bottom: 15px;
-
-    transition: all 0.35s ease-in-out;
-
     min-height: 130px;
+
+    transition: all 0.35s ease;
 }
 
-/* Card Hover */
+/* CARD HOVER */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-7px) scale(1.03);
+        background: #a124f044;
+        border-color: #e879ff;
 
-.card:hover {
-    transform: translateY(-8px) scale(1.03);
-
-    background: #a124f044;
-
-    border-color: #e879ff;
-
-    box-shadow:
-        0 10px 28px #a124f088,
-        0 0 15px #f06a7055;
+        box-shadow:
+            0 10px 28px #a124f088,
+            0 0 15px #f06a7055;
+    }
 }
 
-/* Normal Buttons */
+/* ==============================
+   NORMAL BUTTONS
+============================== */
 
 .stButton button,
 .stDownloadButton button,
 .stLinkButton a {
+    min-height: 44px;
     border-radius: 12px !important;
 
-    transition: all 0.3s ease-in-out !important;
+    touch-action: manipulation;
+    transition: all 0.3s ease !important;
 }
 
-/* Button Hover */
+/* BUTTON HOVER */
+@media (hover: hover) and (pointer: fine) {
+    .stButton button:hover,
+    .stDownloadButton button:hover,
+    .stLinkButton a:hover {
+        transform: translateY(-4px) scale(1.03);
 
-.stButton button:hover,
-.stDownloadButton button:hover,
-.stLinkButton a:hover {
-    transform: translateY(-5px) scale(1.04);
+        background: linear-gradient(135deg, #a124f0, #f06a70) !important;
+        border-color: #ff8bd1 !important;
 
-    background: linear-gradient(135deg, #a124f0, #f06a70) !important;
-
-    border-color: #ff8bd1 !important;
-
-    box-shadow: 0 7px 22px #a124f099;
+        box-shadow: 0 7px 22px #a124f099;
+    }
 }
 
-/* Progress Bars */
+/* MOBILE BUTTON PRESS */
+@media (hover: none) and (pointer: coarse) {
+    .stButton button:active,
+    .stDownloadButton button:active,
+    .stLinkButton a:active {
+        transform: scale(0.97);
+        background: #a124f0 !important;
+    }
+}
+
+/* ==============================
+   PROGRESS BARS
+============================== */
 
 .stProgress > div > div > div {
     background: linear-gradient(90deg, #a124f0, #f06a70);
 }
 
-/* Links */
+/* ==============================
+   LINKS
+============================== */
 
 a {
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 a:hover {
     color: #ff85ce !important;
 }
 
-/* Horizontal Divider */
+/* ==============================
+   DIVIDER
+============================== */
 
 hr {
     border-color: #ffffff30;
 }
 
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+    .block-container {
+        padding: 1rem 0.8rem 2rem;
+    }
+
+    .big {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    div[data-testid="stPageLink"] a {
+        padding: 11px 10px;
+        font-size: 14px;
+        min-height: 46px;
+    }
+
+    .photo,
+    .photo-placeholder {
+        width: min(250px, 70vw);
+    }
+
+    .card {
+        padding: 17px;
+        min-height: auto;
+    }
+}
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
 </style>
 """)
+
+
 
 
 # ================== PHOTO FUNCTION ==================
