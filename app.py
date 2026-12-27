@@ -488,7 +488,7 @@ def about():
 def skill_pie(skills):
 
     fig, ax = plt.subplots(
-        figsize=(9, 9),
+        figsize=(8, 8),
         facecolor="#0e0216"
     )
 
@@ -501,21 +501,19 @@ def skill_pie(skills):
 
         textprops={
             "color": "white",
-            "fontsize": 5
+            "fontsize": 9
         },
 
         wedgeprops={
-            "width": 0.58,
+            "width": 0.38,
             "edgecolor": "#0e0216"
         }
     )
 
     ax.set_aspect("equal")
-
-    fig.tight_layout()
+    fig.tight_layout(pad=2)
 
     return fig
-
 
 # ================== SKILLS PAGE ==================
 
