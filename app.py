@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 
 SKILL_GROUPS = {
     "Programming Languages": [
-        "Python", "PHP", "JavaScript", "SQL", "Java"
+        "Python", "PHP", "JavaScript", "SQL"
     ],
 
     "Web Development": [
@@ -142,6 +142,41 @@ h1, h2, h3, h4, p, label {
     line-height: 1.15;
 }
 
+/* Custom Navigation Links */
+div[data-testid="stPageLink"] {
+    width: 100%;
+    min-width: 0;
+}
+
+div[data-testid="stPageLink"] a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    box-sizing: border-box !important;
+    padding: 14px 10px !important;
+    border: 1px solid #ffffff35 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #ffffff16, #a124f022) !important;
+    color: #f3e9fa !important;
+    font-size: 16px !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+div[data-testid="stPageLink"] a[aria-current="page"] {
+    background: linear-gradient(135deg, #8d25c7, #d94d83) !important;
+    border-color: #ff9bd4 !important;
+    color: #ffffff !important;
+}
+
 /* Profile Photo */
 .photo {
     width: min(300px, 75vw);
@@ -222,9 +257,9 @@ hr {
     }
 
     div[data-testid="stPageLink"] a {
-        min-height: 48px;
-        padding: 12px 8px;
-        font-size: 14px;
+        min-height: 56px !important;
+        padding: 12px 6px !important;
+        font-size: 14px !important;
     }
 
     .card {
@@ -241,8 +276,9 @@ hr {
 /* Small Phones */
 @media screen and (max-width: 380px) {
     div[data-testid="stPageLink"] a {
-        font-size: 12px;
-        padding: 10px 5px;
+        font-size: 13px !important;
+        padding: 10px 4px !important;
+        min-height: 54px !important;
     }
 }
 
@@ -684,14 +720,37 @@ PAGES = [
 
 current = st.navigation(
     PAGES,
-    position="top"
+    position="hidden"
 )
 
 
 # ================== HEADER / MAIN ==================
 
-# No extra name or </> heading here.
+def menu():
+    # Three large links per row on desktop; comfortable tap targets on phones.
+    first_row = st.columns(3, gap="small")
+    second_row = st.columns(3, gap="small")
 
+    for col, page in zip(first_row, PAGES[:3]):
+        with col:
+            st.page_link(
+                page,
+                label=page.title,
+                width="stretch"
+            )
+
+    for col, page in zip(second_row, PAGES[3:]):
+        with col:
+            st.page_link(
+                page,
+                label=page.title,
+                width="stretch"
+            )
+
+
+menu()
+st.write("")
+st.divider()
 current.run()
 
 
