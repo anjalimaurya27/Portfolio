@@ -6,6 +6,10 @@ I am Anjali Maurya, a BCA graduate and an aspiring AI/ML Engineer with a strong 
 
 This portfolio showcases my technical skills, projects, and learning journey. I enjoy exploring new technologies, building interactive applications, and solving real-world problems through programming.
 
+## 🌐 Live Portfolio
+
+🔗 [Visit My Portfolio](https://anjali-portfolio-g0ro.onrender.com)
+
 ## 🛠️ Technologies Used
 - **Programming Language:** Python
 - **Framework:** Streamlit
