@@ -60,9 +60,6 @@ SKILL_GROUPS = {
     ]
 }
 
-
-# Self-assessed skill levels (edit these percentages whenever your skills improve).
-# These are example values, not test scores or verified proficiency measurements.
 SKILL_LEVELS = {
     "Python": 75,
     "PHP": 70,
@@ -565,9 +562,6 @@ def about():
         PAGES[4],
         label="Let's Connect"
     )
-
-
-# ================== SKILLS PAGE ==================
 
 
 # ============ MATPLOTLIB PIE CHART ============
