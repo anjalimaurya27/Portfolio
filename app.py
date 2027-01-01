@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 
 SKILL_GROUPS = {
     "Programming Languages": [
-        "Python", "PHP", "JavaScript", "SQL", "Java"
+        "Python", "PHP", "JavaScript", "SQL"
     ],
 
     "Web Development": [
@@ -58,6 +58,40 @@ SKILL_GROUPS = {
         "Git", "GitHub", "VS Code", "PyCharm",
         "Jupyter Notebook", "Anaconda", "XAMPP"
     ]
+}
+
+
+# Self-assessed skill levels (edit these percentages whenever your skills improve).
+# These are example values, not test scores or verified proficiency measurements.
+SKILL_LEVELS = {
+    "Python": 75,
+    "PHP": 70,
+    "JavaScript": 50,
+    "SQL": 70,
+    "Flask": 70,
+    "Streamlit": 75,
+    "HTML5": 80,
+    "CSS3": 75,
+    "Bootstrap": 65,
+    "NumPy": 65,
+    "Pandas": 65,
+    "Matplotlib": 60,
+    "Seaborn": 55,
+    "Machine Learning Fundamentals": 45,
+    "NLP": 45,
+    "NLTK": 50,
+    "Tokenization": 60,
+    "POS Tagging": 50,
+    "Lemmatization": 50,
+    "MySQL": 70,
+    "SQLite": 60,
+    "Git": 60,
+    "GitHub": 65,
+    "VS Code": 75,
+    "PyCharm": 60,
+    "Jupyter Notebook": 75,
+    "Anaconda": 60,
+    "XAMPP": 70
 }
 
 
@@ -533,12 +567,15 @@ def about():
     )
 
 
-# ================== SKILLS PIE CHART ==================
+# ================== SKILLS PAGE ==================
+
+
+# ============ MATPLOTLIB PIE CHART ============
 
 def skill_pie(skills):
 
     fig, ax = plt.subplots(
-        figsize=(10, 10),
+        figsize=(7, 7),
         facecolor="#21102e",
         dpi=120
     )
@@ -549,12 +586,10 @@ def skill_pie(skills):
         values,
         labels=skills,
         startangle=90,
-
         textprops={
             "color": "white",
             "fontsize": 9
         },
-
         wedgeprops={
             "width": 0.38,
             "edgecolor": "#21102e"
@@ -562,32 +597,54 @@ def skill_pie(skills):
     )
 
     ax.set_aspect("equal")
-
     fig.tight_layout()
 
     return fig
 
 
-# ================== SKILLS PAGE ==================
+# ============ SKILLS PAGE ============
 
 def skills():
 
     st.title("My Technical Skills")
 
     st.write(
-        "Technologies, programming languages "
-        "and tools I have worked with or am currently learning."
+        "My current skill levels across programming, "
+        "web development, data science, AI/ML, "
+        "databases, and development tools."
     )
 
-    # Display skill categories
+    st.caption(
+        "Progress bars show my self-assessed learning level."
+    )
+
+    # Skill categories and percentages
 
     for category, items in SKILL_GROUPS.items():
 
         st.markdown(f"### {category}")
 
-        st.write(" | ".join(items))
+        for skill in items:
+
+            percentage = SKILL_LEVELS.get(skill, 0)
+
+            label_col, percent_col = st.columns([5, 1])
+
+            with label_col:
+                st.write(f"**{skill}**")
+
+            with percent_col:
+                st.markdown(
+                    f"<div style='text-align:right; font-weight:700;'>"
+                    f"{percentage}%</div>",
+                    unsafe_allow_html=True
+                )
+
+            st.progress(percentage / 100)
 
         st.write("")
+
+    # Pie Chart
 
     st.divider()
 
@@ -599,9 +656,7 @@ def skills():
         for skill in items
     ]
 
-    left, middle, right = st.columns(
-        [1, 2, 1]
-    )
+    left, middle, right = st.columns([1, 2, 1])
 
     with middle:
 
