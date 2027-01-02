@@ -1,3 +1,4 @@
+
 import base64
 from datetime import datetime
 from pathlib import Path
@@ -31,6 +32,7 @@ HERE = Path(__file__).parent
 # ================== SKILLS ==================
 
 SKILL_GROUPS = {
+
     "Programming Languages": [
         "Python", "PHP", "JavaScript", "SQL"
     ],
@@ -61,9 +63,10 @@ SKILL_GROUPS = {
 }
 
 
-# Self-assessed skill levels (edit these percentages whenever your skills improve).
-# These are example values, not test scores or verified proficiency measurements.
+# ================== SKILL LEVELS ==================
+
 SKILL_LEVELS = {
+
     "Python": 75,
     "PHP": 70,
     "JavaScript": 50,
@@ -98,23 +101,39 @@ SKILL_LEVELS = {
 # ================== PROJECTS ==================
 
 PROJECTS = {
-    "Smart_Face": (
-        "A web-based biometric attendance system using "
-        "PHP, MySQL, JavaScript, HTML, CSS and face-api.js. "
-        "Includes student registration, face identification "
-        "and attendance management."
-    ),
 
-    "Flask To-Do List": (
-        "A task management application built using Python, "
-        "Flask and SQLite. Includes authentication, CRUD "
-        "operations and Pending, Working and Done statuses."
-    ),
+    "Smart_Face": {
 
-    "BookWorm Library Management": (
-        "A library management application developed using "
-        "PHP and MySQL with book, student and record management."
-    )
+        "description": (
+            "A web-based biometric attendance system using "
+            "PHP, MySQL, JavaScript, HTML, CSS and face-api.js. "
+            "Includes student registration, face identification "
+            "and attendance management."
+        ),
+
+        "image": "smart_face.png"
+    },
+
+    "Flask To-Do List": {
+
+        "description": (
+            "A task management application built using Python, "
+            "Flask and SQLite. Includes authentication, CRUD "
+            "operations and Pending, Working and Done statuses."
+        ),
+
+        "image": "todo_app.png"
+    },
+
+    "BookWorm Library Management": {
+
+        "description": (
+            "A library management application developed using "
+            "PHP and MySQL with book, student and record management."
+        ),
+
+        "image": "bookworm.png"
+    }
 }
 
 
@@ -129,279 +148,408 @@ st.set_page_config(
 
 # ================== CUSTOM CSS ==================
 
-
-
-
 st.html("""
 <style>
+
 /* ============== DEFAULT DARK THEME ============== */
+
 :root {
-  --portfolio-bg: radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
-                  radial-gradient(ellipse at 75% 0%, #6d1d45, transparent 40%),
-                  #0e0216;
-  --portfolio-text: #f3e9fa;
-  --portfolio-muted: #d8c8e4;
-  --portfolio-card: rgba(255,255,255,.09);
-  --portfolio-border: rgba(255,255,255,.22);
-  --portfolio-input-bg: rgba(255,255,255,.10);
-  --portfolio-input-text: #ffffff;
-  --portfolio-link: #e8c4ff;
-  --portfolio-divider: rgba(255,255,255,.25);
+    --portfolio-bg:
+        radial-gradient(ellipse at 30% 0%, #5b1585, transparent 45%),
+        radial-gradient(ellipse at 75% 0%, #6d1d45, transparent 40%),
+        #0e0216;
+
+    --portfolio-text: #f3e9fa;
+    --portfolio-muted: #d8c8e4;
+    --portfolio-card: rgba(255,255,255,.09);
+    --portfolio-border: rgba(255,255,255,.22);
+    --portfolio-input-bg: rgba(255,255,255,.10);
+    --portfolio-input-text: #ffffff;
+    --portfolio-link: #e8c4ff;
+    --portfolio-divider: rgba(255,255,255,.25);
 }
 
-/* ============== LIGHT THEME OVERRIDES ============== */
-/* Streamlit can attach the theme attribute to different root elements
-   depending on version, so cover the common locations. */
+
+/* ============== LIGHT THEME ============== */
+
 html[data-theme="light"],
 body[data-theme="light"],
 [data-testid="stAppViewContainer"][data-theme="light"],
 .stApp[data-theme="light"] {
-  --portfolio-bg: radial-gradient(ellipse at 20% 0%, rgba(190,130,255,.22), transparent 48%),
-                  radial-gradient(ellipse at 85% 5%, rgba(255,145,185,.20), transparent 42%),
-                  #f7f3fb;
-  --portfolio-text: #281638;
-  --portfolio-muted: #51445d;
-  --portfolio-card: rgba(255,255,255,.88);
-  --portfolio-border: rgba(77,45,94,.20);
-  --portfolio-input-bg: #ffffff;
-  --portfolio-input-text: #281638;
-  --portfolio-link: #7130a0;
-  --portfolio-divider: rgba(65,38,82,.22);
+
+    --portfolio-bg:
+        radial-gradient(ellipse at 20% 0%, rgba(190,130,255,.22), transparent 48%),
+        radial-gradient(ellipse at 85% 5%, rgba(255,145,185,.20), transparent 42%),
+        #f7f3fb;
+
+    --portfolio-text: #281638;
+    --portfolio-muted: #51445d;
+    --portfolio-card: rgba(255,255,255,.88);
+    --portfolio-border: rgba(77,45,94,.20);
+    --portfolio-input-bg: #ffffff;
+    --portfolio-input-text: #281638;
+    --portfolio-link: #7130a0;
+    --portfolio-divider: rgba(65,38,82,.22);
 }
 
-/* Some versions put data-theme on an ancestor wrapper. */
 [data-theme="light"] {
-  color-scheme: light;
+    color-scheme: light;
 }
+
 [data-theme="dark"] {
-  color-scheme: dark;
+    color-scheme: dark;
 }
+
 
 /* ============== GLOBAL ============== */
+
 .stApp {
-  background: var(--portfolio-bg) !important;
-  color: var(--portfolio-text) !important;
-  overflow-x: hidden !important;
+    background: var(--portfolio-bg) !important;
+    color: var(--portfolio-text) !important;
+    overflow-x: hidden !important;
 }
+
 [data-testid="stAppViewContainer"] {
-  background: transparent !important;
+    background: transparent !important;
 }
-header[data-testid="stHeader"] { background: transparent !important; }
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
 .block-container {
-  max-width: 1100px;
-  padding-top: 1.5rem;
-  padding-bottom: 2rem;
+    max-width: 1100px;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
-.stApp h1, .stApp h2, .stApp h3, .stApp h4,
-.stApp p, .stApp label, .stApp li,
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp p,
+.stApp label,
+.stApp li,
 .stApp [data-testid="stMarkdownContainer"] {
-  color: var(--portfolio-text);
+    color: var(--portfolio-text);
 }
-.stApp small, .stCaption, [data-testid="stCaptionContainer"] {
-  color: var(--portfolio-muted) !important;
+
+.stApp small,
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: var(--portfolio-muted) !important;
 }
+
+
+/* ============== TEXT ============== */
+
 .big {
-  color: var(--portfolio-text) !important;
-  font-size: clamp(2.2rem, 6vw, 4.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
+    color: var(--portfolio-text) !important;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
 }
+
 .grad {
-  background: linear-gradient(90deg, #9b42ce, #dc477f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent !important;
-  font-weight: 800;
+    background: linear-gradient(90deg, #9b42ce, #dc477f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+    font-weight: 800;
 }
+
 
 /* ============== NAVIGATION ============== */
+
 .st-key-nav_menu {
-  display: grid !important;
-  grid-template-columns: repeat(6, minmax(0,1fr)) !important;
-  gap: 12px !important;
-  width: 100% !important;
-  align-items: stretch !important;
-}
-.st-key-nav_menu > [data-testid="stElementContainer"],
-.st-key-nav_menu [data-testid="stElementContainer"] {
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-}
-.st-key-nav_menu [data-testid="stPageLink"] { width: 100% !important; min-width: 0 !important; }
-.st-key-nav_menu [data-testid="stPageLink"] a {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 56px !important;
-  padding: 12px 9px !important;
-  border: 1px solid var(--portfolio-border) !important;
-  border-radius: 14px !important;
-  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(161,36,240,.15)) !important;
-  color: var(--portfolio-text) !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  touch-action: manipulation !important;
-  -webkit-tap-highlight-color: transparent !important;
-  transition: transform .22s ease, box-shadow .22s ease, background .22s ease !important;
-}
-.st-key-nav_menu [data-testid="stPageLink"] a[aria-current="page"] {
-  background: linear-gradient(135deg,#8d25c7,#d94d83) !important;
-  color: #ffffff !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0,1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    align-items: stretch !important;
 }
 
-/* ============== REAL STREAMLIT LINK / DOWNLOAD BUTTONS ============== */
-/* Use Streamlit data-testid selectors, not .stLinkButton (not a stable class). */
+.st-key-nav_menu > [data-testid="stElementContainer"],
+.st-key-nav_menu [data-testid="stElementContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.st-key-nav_menu [data-testid="stPageLink"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.st-key-nav_menu [data-testid="stPageLink"] a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    padding: 12px 9px !important;
+    border: 1px solid var(--portfolio-border) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(161,36,240,.15)) !important;
+    color: var(--portfolio-text) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+.st-key-nav_menu [data-testid="stPageLink"] a[aria-current="page"] {
+    background: linear-gradient(135deg,#8d25c7,#d94d83) !important;
+    color: #ffffff !important;
+}
+
+
+/* ============== BUTTONS ============== */
+
 [data-testid="stLinkButton"] a,
 [data-testid="stDownloadButton"] button,
 [data-testid="stButton"] button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  min-height: 48px !important;
-  border: 1px solid rgba(255,255,255,.28) !important;
-  border-radius: 13px !important;
-  background: linear-gradient(135deg,#7025a5,#c52e70) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  opacity: 1 !important;
-  text-decoration: none !important;
-  touch-action: manipulation !important;
-  -webkit-tap-highlight-color: transparent !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    min-height: 48px !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg,#7025a5,#c52e70) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    text-decoration: none !important;
+    touch-action: manipulation !important;
 }
+
 [data-testid="stLinkButton"] a *,
 [data-testid="stDownloadButton"] button *,
 [data-testid="stButton"] button * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  opacity: 1 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
 }
-[data-testid="stLinkButton"] a p,
-[data-testid="stDownloadButton"] button p,
-[data-testid="stButton"] button p {
-  color: #ffffff !important;
-  margin: 0 !important;
-}
+
 
 /* ============== PHOTO ============== */
-.photo, .photo-placeholder {
-  width: min(500px, 99%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  margin: 25px auto;
-  display: block;
-  object-fit: cover;
-  background: #2a1240;
-  border: 3px solid #a124f0;
-  box-shadow: 0 0 25px #a124f088;
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, filter .35s ease;
-}
+
+.photo,
 .photo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #e9b5ff !important;
-  font-size: 18px;
+
+    width: min(500px, 99%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: block;
+    object-fit: cover;
+    background: #2a1240;
+    border: 3px solid #a124f0;
+    box-shadow: 0 0 25px #a124f088;
+    transition: transform .35s ease, box-shadow .35s ease;
 }
+
+.photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e9b5ff !important;
+    font-size: 18px;
+}
+
 
 /* ============== CARDS ============== */
+
 .card {
-  background: var(--portfolio-card);
-  border: 1px solid var(--portfolio-border);
-  border-radius: 18px;
-  padding: 22px;
-  text-align: center;
-  margin-bottom: 15px;
-  min-height: 130px;
-  overflow-wrap: anywhere;
-  box-shadow: 0 8px 24px rgba(30,10,45,.08);
-  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-}
-.card h3 { color: var(--portfolio-text) !important; }
-.card p { color: var(--portfolio-muted) !important; }
 
-/* ============== INPUTS / LINKS / DIVIDERS ============== */
-.stTextInput input, .stTextArea textarea,
+    background: var(--portfolio-card);
+    border: 1px solid var(--portfolio-border);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 130px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 8px 24px rgba(30,10,45,.08);
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.card h3 {
+    color: var(--portfolio-text) !important;
+}
+
+.card p {
+    color: var(--portfolio-muted) !important;
+}
+
+
+/* ============== PROJECT IMAGES ============== */
+
+[data-testid="stImage"] img {
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid var(--portfolio-border);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+
+/* ============== INPUTS / LINKS ============== */
+
+.stTextInput input,
+.stTextArea textarea,
 .stSelectbox [data-baseweb="select"] {
-  background: var(--portfolio-input-bg) !important;
-  color: var(--portfolio-input-text) !important;
-}
-.stTextInput input::placeholder, .stTextArea textarea::placeholder {
-  color: var(--portfolio-muted) !important;
-}
-.stApp a { color: var(--portfolio-link); -webkit-tap-highlight-color: transparent; }
-hr { border-color: var(--portfolio-divider) !important; }
-.stProgress > div > div > div { background: linear-gradient(90deg,#a124f0,#f06a70); }
 
-/* ============== HOVER / ACTIVE ============== */
+    background: var(--portfolio-input-bg) !important;
+    color: var(--portfolio-input-text) !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: var(--portfolio-muted) !important;
+}
+
+.stApp a {
+    color: var(--portfolio-link);
+    -webkit-tap-highlight-color: transparent;
+}
+
+hr {
+    border-color: var(--portfolio-divider) !important;
+}
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg,#a124f0,#f06a70);
+}
+
+
+/* ============== HOVER EFFECTS ============== */
+
 @media (hover:hover) and (pointer:fine) {
-  .st-key-nav_menu [data-testid="stPageLink"] a:hover {
-    transform: translateY(-5px);
-    background: linear-gradient(135deg,#8d25c7,#d94d83) !important;
-    color: #ffffff !important;
-    box-shadow: 0 9px 22px rgba(161,36,240,.28);
-  }
-  .card:hover {
-    transform: translateY(-7px);
-    border-color: #b85bd8;
-    box-shadow: 0 12px 28px rgba(110,40,145,.18);
-  }
-  .photo:hover, .photo-placeholder:hover {
-    transform: translateY(-7px) scale(1.045) rotate(1deg);
-    border-color: #ff8bd5;
-    box-shadow: 0 14px 36px #b44cff88, 0 0 18px #ff718d66;
-    filter: brightness(1.08);
-  }
-  [data-testid="stLinkButton"] a:hover,
-  [data-testid="stDownloadButton"] button:hover,
-  [data-testid="stButton"] button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(161,36,240,.28);
-    border-color: #ff9bd4 !important;
-  }
+
+    .st-key-nav_menu [data-testid="stPageLink"] a:hover {
+        transform: translateY(-5px);
+        background: linear-gradient(135deg,#8d25c7,#d94d83) !important;
+        color: #ffffff !important;
+        box-shadow: 0 9px 22px rgba(161,36,240,.28);
+    }
+
+    .card:hover {
+        transform: translateY(-7px);
+        border-color: #b85bd8;
+        box-shadow: 0 12px 28px rgba(110,40,145,.18);
+    }
+
+    .photo:hover,
+    .photo-placeholder:hover {
+        transform: translateY(-7px) scale(1.045) rotate(1deg);
+        border-color: #ff8bd5;
+        box-shadow: 0 14px 36px #b44cff88;
+    }
+
+    [data-testid="stImage"] img:hover {
+        transform: scale(1.035);
+        box-shadow: 0 10px 25px rgba(161,36,240,.3);
+    }
+
+    [data-testid="stLinkButton"] a:hover,
+    [data-testid="stDownloadButton"] button:hover,
+    [data-testid="stButton"] button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(161,36,240,.28);
+    }
 }
-[data-testid="stLinkButton"] a:active,
-[data-testid="stDownloadButton"] button:active,
-[data-testid="stButton"] button:active,
-.st-key-nav_menu [data-testid="stPageLink"] a:active {
-  transform: scale(.98);
-}
+
 
 /* ============== MOBILE ============== */
+
 @media screen and (max-width:768px) {
-  .st-key-nav_menu { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
-  .block-container { padding: 1rem .9rem 2rem !important; }
-  .big { font-size: clamp(2rem,8vw,2.6rem); }
-  .st-key-nav_menu [data-testid="stPageLink"] a { min-height:54px !important; padding:11px 6px !important; font-size:14px !important; }
-  .card { padding:16px; min-height:auto; }
-  .photo, .photo-placeholder { width:min(280px,78vw); }
+
+    .st-key-nav_menu {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap:10px !important;
+    }
+
+    .block-container {
+        padding: 1rem .9rem 2rem !important;
+    }
+
+    .big {
+        font-size: clamp(2rem,8vw,2.6rem);
+    }
+
+    .st-key-nav_menu [data-testid="stPageLink"] a {
+        min-height:54px !important;
+        padding:11px 6px !important;
+        font-size:14px !important;
+    }
+
+    .card {
+        padding:16px;
+        min-height:auto;
+    }
+
+    .photo,
+    .photo-placeholder {
+        width:min(280px,78vw);
+    }
 }
+
 @media screen and (max-width:640px) {
-  .stHorizontalBlock { flex-wrap:wrap !important; gap:1rem !important; }
-  .stHorizontalBlock > [data-testid="column"] {
-    flex:1 1 100% !important; width:100% !important; min-width:100% !important;
-  }
-  .photo, .photo-placeholder { margin:16px auto; }
+
+    .stHorizontalBlock {
+        flex-wrap:wrap !important;
+        gap:1rem !important;
+    }
+
+    .stHorizontalBlock > [data-testid="column"] {
+        flex:1 1 100% !important;
+        width:100% !important;
+        min-width:100% !important;
+    }
+
+    .photo,
+    .photo-placeholder {
+        margin:16px auto;
+    }
 }
+
 @media screen and (max-width:380px) {
-  .st-key-nav_menu [data-testid="stPageLink"] a { font-size:13px !important; padding:10px 4px !important; min-height:52px !important; }
-  .block-container { padding-left:.75rem !important; padding-right:.75rem !important; }
+
+    .st-key-nav_menu [data-testid="stPageLink"] a {
+        font-size:13px !important;
+        padding:10px 4px !important;
+        min-height:52px !important;
+    }
+
+    .block-container {
+        padding-left:.75rem !important;
+        padding-right:.75rem !important;
+    }
 }
+
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; scroll-behavior:auto !important; }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration:.01ms !important;
+        animation-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
 }
+
 </style>
 """)
-
-
-
 
 
 # ================== PHOTO FUNCTION ==================
@@ -549,7 +697,12 @@ def about():
     c1, c2 = st.columns(2)
 
     card(c1, "Education", "BCA Graduate - 2026")
-    card(c2, "Interests", "Python, Data Analytics, AI & Machine Learning")
+
+    card(
+        c2,
+        "Interests",
+        "Python, Data Analytics, AI & Machine Learning"
+    )
 
     st.write("")
 
@@ -567,10 +720,7 @@ def about():
     )
 
 
-# ================== SKILLS PAGE ==================
-
-
-# ============ MATPLOTLIB PIE CHART ============
+# ================== SKILL PIE CHART ==================
 
 def skill_pie(skills):
 
@@ -602,7 +752,7 @@ def skill_pie(skills):
     return fig
 
 
-# ============ SKILLS PAGE ============
+# ================== SKILLS PAGE ==================
 
 def skills():
 
@@ -618,8 +768,6 @@ def skills():
         "Progress bars show my self-assessed learning level."
     )
 
-    # Skill categories and percentages
-
     for category, items in SKILL_GROUPS.items():
 
         st.markdown(f"### {category}")
@@ -631,9 +779,11 @@ def skills():
             label_col, percent_col = st.columns([5, 1])
 
             with label_col:
+
                 st.write(f"**{skill}**")
 
             with percent_col:
+
                 st.markdown(
                     f"<div style='text-align:right; font-weight:700;'>"
                     f"{percentage}%</div>",
@@ -643,8 +793,6 @@ def skills():
             st.progress(percentage / 100)
 
         st.write("")
-
-    # Pie Chart
 
     st.divider()
 
@@ -686,8 +834,11 @@ def projects():
     )
 
     filtered_projects = {
-        name: description
-        for name, description in PROJECTS.items()
+
+        name: details
+
+        for name, details in PROJECTS.items()
+
         if search.lower() in name.lower()
     }
 
@@ -703,16 +854,39 @@ def projects():
 
             cols = st.columns(3)
 
-            for col, (name, description) in zip(
+            for col, (name, details) in zip(
                 cols,
                 project_items[start:start + 3]
             ):
 
-                card(
-                    col,
-                    name,
-                    description
-                )
+                with col:
+
+                    # 1. PROJECT HEADING
+
+                    st.subheader(name)
+
+                    # 2. PROJECT IMAGE
+
+                    image_path = (
+                        HERE / "project_images" / details["image"]
+                    )
+
+                    if image_path.exists():
+
+                        st.image(
+                            str(image_path),
+                            use_container_width=True
+                        )
+
+                    else:
+
+                        st.info(
+                            f"Image not found: {details['image']}"
+                        )
+
+                    # 3. PROJECT DESCRIPTION
+
+                    st.write(details["description"])
 
 
 # ================== CONTACT PAGE ==================
@@ -731,23 +905,11 @@ def contact():
 
     c1, c2, c3 = st.columns(3)
 
-    card(
-        c1,
-        "Email",
-        EMAIL
-    )
+    card(c1, "Email", EMAIL)
 
-    card(
-        c2,
-        "Phone",
-        PHONE
-    )
+    card(c2, "Phone", PHONE)
 
-    card(
-        c3,
-        "Location",
-        "Gorakhpur, India"
-    )
+    card(c3, "Location", "Gorakhpur, India")
 
     st.write("")
 
@@ -845,7 +1007,7 @@ PAGES = [
 ]
 
 
-# Hidden Streamlit Navigation
+# ================== HIDDEN NAVIGATION ==================
 
 current = st.navigation(
     PAGES,
@@ -856,18 +1018,24 @@ current = st.navigation(
 # ================== HEADER / MAIN ==================
 
 def menu():
-    # CSS Grid controls the layout: 6 columns on laptop, 2 on mobile.
+
     with st.container(key="nav_menu"):
+
         for page in PAGES:
+
             st.page_link(
                 page,
                 label=page.title,
                 width="stretch"
             )
 
+
 menu()
+
 st.write("")
+
 st.divider()
+
 current.run()
 
 
