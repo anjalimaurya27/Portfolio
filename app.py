@@ -62,12 +62,9 @@ SKILL_GROUPS = {
     ]
 }
 
-<<<<<<< HEAD
 
 # ================== SKILL LEVELS ==================
 
-=======
->>>>>>> 8b5f34f4fc5146f410c5b4739eca645f44c8e5d3
 SKILL_LEVELS = {
 
     "Python": 75,
@@ -723,11 +720,9 @@ def about():
     )
 
 
-<<<<<<< HEAD
+
 # ================== SKILL PIE CHART ==================
-=======
 # ============ MATPLOTLIB PIE CHART ============
->>>>>>> 8b5f34f4fc5146f410c5b4739eca645f44c8e5d3
 
 def skill_pie(skills):
 
