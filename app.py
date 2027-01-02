@@ -125,7 +125,7 @@ PROJECTS = {
         "image": "todo_app.png"
     },
 
-    "BookWorm Library Management": {
+    "Library Management System": {
 
         "description": (
             "A library management application developed using "
