@@ -114,7 +114,7 @@ PROJECTS = {
         "image": "smart_face.png"
     },
 
-    "Flask To-Do List": {
+    "Flask To-Do List ": {
 
         "description": (
             "A task management application built using Python, "
@@ -125,7 +125,7 @@ PROJECTS = {
         "image": "todo_app.png"
     },
 
-    "Library Management System": {
+    "BookWorm Library System": {
 
         "description": (
             "A library management application developed using "
